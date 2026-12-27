@@ -360,8 +360,8 @@ export const stores = [
     },
     trainer: {
       name: '赤石',
-      fullName: { value: '', verified: false },
-      nameEn: '',
+      fullName: { value: '赤石 稜', verified: true, source: 'ご本人確認 2026-12-27' },
+      nameEn: 'RYO AKAISHI',
       role: 'メイントレーナー',
       photo: null,
       video: null,
@@ -373,7 +373,7 @@ export const stores = [
         philosophy: '',
         message: '',
       },
-      note: '既存公式サイトには掲載がありません。氏名の表記・経歴・資格を確認中です。',
+      note: '既存公式サイトには掲載がありません。経歴・資格を確認中です。',
     },
     access: {
       postalCode: { value: '410-0046', verified: true },
