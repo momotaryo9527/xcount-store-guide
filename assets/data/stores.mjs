@@ -382,7 +382,7 @@ export const stores = [
           '狩猟免許を取得',
         ],
         licenses: [],
-        specialties: ['運動初心者指導', '食事・栄養指導', 'コーチング', 'ランニング指導'],
+        specialties: ['食事・栄養指導', '運動初心者指導', 'コーチング', 'ランニング指導'],
         why: '',
         philosophy: '',
         message: '',
