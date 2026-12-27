@@ -88,9 +88,9 @@ export const travel = {
 export const heroReveal = 'chars';
 
 export const legal = {
-  updated: '2026-12-26',
+  updated: '2026-12-27',
   // 仮素材・未確認情報があることを明示するバナー。正式公開時に false にする。
   previewBanner: true,
   previewNote:
-    'これは制作中のプレビューです。トレーナーの経歴と保有資格は準備中です。',
+    'これは制作中のプレビューです。紹介動画、お客様の声、一部の設備・時間の情報は準備中です。',
 };
