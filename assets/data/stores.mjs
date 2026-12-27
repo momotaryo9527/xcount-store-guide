@@ -397,7 +397,7 @@ export const stores = [
       transit: { value: '', verified: false },
       note: '8CAFEは同じ建物の1階です。',
     },
-    photos: { hero: 'numazu-hero', gallery: ['numazu-01', 'numazu-02', 'numazu-03'] },
+    photos: { hero: 'numazu-hero', gallery: ['numazu-01', 'numazu-04', 'numazu-03'] },
     testimonials: [],
     bookingUrlKey: 'numazu',
     isNew: true,

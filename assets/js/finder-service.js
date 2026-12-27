@@ -1,6 +1,6 @@
-import { stores } from '/xcount-store-guide/assets/data/stores.mjs?v=my5vasku';
-import { goToResult } from '/xcount-store-guide/assets/js/criteria.js?v=my5vasku';
-import { track } from '/xcount-store-guide/assets/js/track.js?v=my5vasku';
+import { stores } from '/xcount-store-guide/assets/data/stores.mjs?v=my5vlot7';
+import { goToResult } from '/xcount-store-guide/assets/js/criteria.js?v=my5vlot7';
+import { track } from '/xcount-store-guide/assets/js/track.js?v=my5vlot7';
 
 const form = document.getElementById('service-form');
 const go = document.getElementById('btn-service-go');
