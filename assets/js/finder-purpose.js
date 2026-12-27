@@ -1,5 +1,5 @@
-import { goToResult } from '/xcount-store-guide/assets/js/criteria.js?v=my5y79cj';
-import { track } from '/xcount-store-guide/assets/js/track.js?v=my5y79cj';
+import { goToResult } from '/xcount-store-guide/assets/js/criteria.js?v=my5ye4n0';
+import { track } from '/xcount-store-guide/assets/js/track.js?v=my5ye4n0';
 
 const form = document.getElementById('purpose-form');
 const go = document.getElementById('btn-purpose-go');
