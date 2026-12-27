@@ -644,10 +644,24 @@ button { cursor: pointer; }
 .c-hero__media .c-stamp { left: auto; right: 0; top: 0; bottom: auto; }
 
 .c-hero__copy {
-  font-size: clamp(31px, 9.7vw, 54px);
+  /* 携帯で「あなたに合う場所。」の9文字が1行に収まるサイズにしてある。
+     9.7vw だと375px幅で36.4pxになり、「場」で折り返して3行になっていた。
+     320px（iPhone SE）でも収まるよう、下限も31px→25pxに下げている。 */
+  font-size: clamp(25px, 8.2vw, 54px);
   line-height: 1.52;
   letter-spacing: 0.07em;
+  /* 折り返すときは行の長さを揃える。これがないと狭い画面で
+     「重さと向き合う時間／が、」のように助詞だけが行に取り残される。
+     対応していないブラウザでは、ただの通常の折り返しに戻るだけ。 */
+  text-wrap: balance;
   font-weight: 400;
+}
+
+/* 店舗ページのキャッチは最長13文字あり、トップの9文字より長い。
+   同じサイズだと携帯で折り返して、意図した2行が3〜4行になる。
+   375px幅で13文字が1行に収まるサイズにしてある。 */
+.c-hero__body .c-hero__copy {
+  font-size: clamp(20px, 6vw, 48px);
 }
 .c-hero__label { margin-bottom: 20px; }
 

@@ -23,7 +23,7 @@ const U = (key, photoId, slug, alt, credit) => ({
 
 export const media = [
   // --- トップページ ---
-    { kind: 'official', key: 'top-hero', alt: "深緑の壁の前に置かれた木製のピラティスリフォーマー。右手に鏡とダンベルが並ぶ",
+      { kind: 'official', key: 'top-hero', alt: "施術台で横になった女性の脚を、トレーナーが支えてストレッチしている",
     source: '店舗提供', license: '許諾済み', checkedOn: '2026-12-27' },
     { kind: 'official', key: 'top-intro', alt: "施術台に横になった人の脚を、トレーナーが支えながら動かしている",
     source: '店舗提供', license: '許諾済み', checkedOn: '2026-12-27' },
