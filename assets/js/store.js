@@ -1,8 +1,8 @@
-import { site, travel } from '/xcount-store-guide/assets/data/site.mjs';
-import { storeById } from '/xcount-store-guide/assets/data/stores.mjs';
-import { recommend, haversineKm, estimateTravel, summariseReasons } from '/xcount-store-guide/assets/data/matching.mjs';
-import { load, hasCriteria } from '/xcount-store-guide/assets/js/criteria.js';
-import { track } from '/xcount-store-guide/assets/js/track.js';
+import { site, travel } from '/xcount-store-guide/assets/data/site.mjs?v=my5tt3eh';
+import { storeById } from '/xcount-store-guide/assets/data/stores.mjs?v=my5tt3eh';
+import { recommend, haversineKm, estimateTravel, summariseReasons } from '/xcount-store-guide/assets/data/matching.mjs?v=my5tt3eh';
+import { load, hasCriteria } from '/xcount-store-guide/assets/js/criteria.js?v=my5tt3eh';
+import { track } from '/xcount-store-guide/assets/js/track.js?v=my5tt3eh';
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
