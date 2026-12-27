@@ -487,20 +487,45 @@ button { cursor: pointer; }
 
 /* ---------- 8. ヒーロー ---------- */
 .c-hero { position: relative; }
-.c-hero__media { position: relative; }
-.c-hero__media img {
-  width: 100%;
-  height: clamp(420px, 78svh, 760px);
-  object-fit: cover;
-  background: var(--c-beige);
+
+/* 冒頭。クリーム地にロゼット＋見出し、その下に写真。
+   参照デザイン（docs/DESIGN_SOURCE.md）の構成。 */
+.c-hero__intro {
+  position: relative;
+  overflow: hidden;
+  background: var(--c-ivory-warm);
+  padding: clamp(40px, 9vh, 96px) var(--pad-x) clamp(44px, 9vh, 88px);
 }
-.c-hero__media::after {
+
+/* ロゼット。右へはみ出させて、文字の背面に敷く。 */
+.c-rosette {
+  position: absolute;
+  top: 46%;
+  right: -40%;
+  width: min(142vw, 760px);
+  height: auto;
+  transform: translateY(-50%);
+  color: var(--c-rule-strong);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .c-rosette { right: -16%; width: min(72vw, 820px); }
+}
+
+.c-hero__intro > :not(.c-rosette) { position: relative; z-index: 1; }
+
+.c-hero__media { position: relative; }
+
+/* 店舗ページは写真に文字を重ねる形のまま。
+   その場合だけ、写真を暗くして文字を読めるようにする。 */
+.c-hero:has(.c-hero__body) .c-hero__media::after {
   content: "";
   position: absolute;
   inset: 0;
   background: color-mix(in srgb, var(--c-charcoal) 38%, transparent);
 }
-.c-hero__media .c-stamp { left: auto; right: 0; top: 0; bottom: auto; }
 
 .c-hero__body {
   position: absolute;
@@ -511,13 +536,23 @@ button { cursor: pointer; }
   /* 写真の明るい部分でも文字が読めるようにするための影。装飾ではない */
   text-shadow: 0 1px 12px rgba(28, 26, 22, 0.55);
 }
+.c-hero__body .u-label { color: var(--c-beige); }
+.c-hero__media img {
+  width: 100%;
+  height: clamp(420px, 78svh, 760px);
+  object-fit: cover;
+  background: var(--c-beige);
+}
+
+.c-hero__media .c-stamp { left: auto; right: 0; top: 0; bottom: auto; }
+
 .c-hero__copy {
-  font-size: clamp(27px, 7.2vw, 52px);
-  line-height: 1.62;
+  font-size: clamp(31px, 9.7vw, 54px);
+  line-height: 1.52;
   letter-spacing: 0.07em;
   font-weight: 400;
 }
-.c-hero__label { color: var(--c-beige) !important; margin-bottom: 20px; }
+.c-hero__label { margin-bottom: 20px; }
 
 /* ---------- 9. 一覧・グリッド ---------- */
 .c-grid {
