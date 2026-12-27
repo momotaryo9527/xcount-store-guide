@@ -355,15 +355,6 @@ button { cursor: pointer; }
   white-space: nowrap;
 }
 
-/* XCOUNT に添えるマーク。冒頭のロゼットと同じ作り。 */
-.c-logo__mark {
-  flex: 0 0 auto;
-  width: 30px;
-  height: 30px;
-  display: block;
-}
-.c-logo__mark svg { width: 100%; height: 100%; display: block; }
-
 .c-logo__name {
   display: block;
   font-family: var(--f-en);
@@ -388,7 +379,6 @@ button { cursor: pointer; }
 .c-logo--plain { gap: 0; }
 
 @media (min-width: 768px) {
-  .c-logo__mark { width: 34px; height: 34px; }
   .c-logo__name { font-size: 20px; }
   .c-logo small { font-size: 10px; }
 }
@@ -989,8 +979,24 @@ body:has(.c-sticky[data-visible="true"]) { padding-bottom: 0; }
 /* 冒頭の文字 */
 .has-motion .hero-text { animation: 2.2s ease-in-out both appear; }
 
-/* 冒頭の写真。ゆっくり引いていく */
-.has-motion .hero-drift { animation: 24s ease-out both drift; }
+/* 冒頭の背景グラフィック。ゆっくり引いていく。
+   参照サイトでは写真は動かず、静かに置かれているだけだった。 */
+.has-motion .hero-drift { animation: 24s ease-out both drift, 2.6s ease-in-out both appear; }
+
+/* ロゴ。字間が詰まりながら現れる。 */
+@keyframes logo-in {
+  from { opacity: 0; letter-spacing: 0.62em; }
+  to   { opacity: 1; letter-spacing: 0.3em; }
+}
+@keyframes logo-sub-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+.has-motion .logo-in .c-logo__name {
+  animation: 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) both logo-in;
+}
+.has-motion .logo-in small {
+  animation: 1.2s ease-out 0.5s both logo-sub-in;
+}
 
 /* 各セクション。画面に入るまで隠し、入ったら中身を出す */
 .has-motion .reveal > * { opacity: 0; }
@@ -1003,6 +1009,8 @@ body:has(.c-sticky[data-visible="true"]) { padding-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   .has-motion .hero-text,
   .has-motion .hero-drift,
+  .has-motion .logo-in .c-logo__name,
+  .has-motion .logo-in small,
   .has-motion .reveal > *,
   .has-motion .reveal.in > * {
     animation: none !important;
