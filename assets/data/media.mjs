@@ -75,6 +75,14 @@ export const media = [
     source: '店舗提供', license: '許諾済み', checkedOn: '2026-12-27' },
     { kind: 'official', key: 'numazu-04', alt: "沼津店のスタジオ。手前に10kgのスラムボールが置かれ、奥の窓際にダンベルラックとラダーバレルが並ぶ",
     source: '店舗提供', license: '許諾済み', checkedOn: '2026-12-27' },
+  { kind: 'official', key: 'tamagawa-trainer', alt: "玉川店のトレーナー、大谷誠夫。木立に囲まれた石畳の参道に立っている",
+    source: '店舗提供', license: '許諾済み', checkedOn: '2026-12-27' },
+  { kind: 'official', key: 'numazu-trainer', alt: "沼津店のトレーナー、赤石稜。トレーニングマシンの前で腕を組んでいる",
+    source: '店舗提供', license: '許諾済み', checkedOn: '2026-12-27' },
+  { kind: 'official', key: 'fushimi-trainer', alt: "伏見店のトレーナー、清水大智。Xcountのネオンサインが光るジムで、ラックの前に腕を組んで立っている",
+    source: '店舗提供', license: '許諾済み', checkedOn: '2026-12-27' },
+  { kind: 'official', key: 'kumeda-trainer', alt: "久米田店の代表トレーナー、山田健太。木立に囲まれた石畳の参道に立っている",
+    source: '店舗提供', license: '許諾済み', checkedOn: '2026-12-27' },
 ];
 
 export const mediaByKey = Object.fromEntries(media.map((m) => [m.key, m]));

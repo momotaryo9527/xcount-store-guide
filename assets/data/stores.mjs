@@ -65,7 +65,7 @@ export const stores = [
       fullName: { value: '山田 健太', verified: true, source: 'https://xcountfit.com/trainer/staff1/' },
       nameEn: 'KENTA YAMADA',
       role: '代表トレーナー',
-      photo: null,
+      photo: 'kumeda-trainer',
       video: null,
       profile: {
         // 以下はすべて未提供。値を入れるとページに表示される。
@@ -165,7 +165,7 @@ export const stores = [
       fullName: { value: '大谷 誠夫', verified: true, source: 'https://xcountfit.com/trainer/staff3/' },
       nameEn: 'MASAO OHTANI',
       role: 'メイントレーナー',
-      photo: null,
+      photo: 'tamagawa-trainer',
       video: null,
       profile: {
         career: ['日本体育大学 体育学部 体育学科 卒業', 'T-balance 秋葉原店 店長', '2023年12月 清水町へ'],
@@ -246,7 +246,7 @@ export const stores = [
       fullName: { value: '清水 大智', verified: true, source: 'https://xcountfit.com/trainer/staff4/' },
       nameEn: 'DAICHI SHIMIZU',
       role: 'メイントレーナー',
-      photo: null,
+      photo: 'fushimi-trainer',
       video: null,
       profile: {
         career: ['青山学院大学 国際政治経済学部 卒業', '都内の施術系店舗を経てトレーナーへ'],
@@ -373,7 +373,7 @@ export const stores = [
       fullName: { value: '赤石 稜', verified: true, source: 'ご本人確認 2026-12-27' },
       nameEn: 'RYO AKAISHI',
       role: 'メイントレーナー',
-      photo: null,
+      photo: 'numazu-trainer',
       video: null,
       profile: {
         career: [
@@ -387,7 +387,7 @@ export const stores = [
         philosophy: '',
         message: '',
       },
-      note: '既存公式サイトには掲載がありません。経歴・資格を確認中です。',
+      note: '',
     },
     access: {
       postalCode: { value: '410-0046', verified: true },
