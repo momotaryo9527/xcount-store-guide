@@ -1,9 +1,9 @@
-import { recommend, groupResults, summariseReasons } from '/xcount-store-guide/assets/data/matching.mjs?v=my5wc13b';
-import { purposeById } from '/xcount-store-guide/assets/data/purposes.mjs?v=my5wc13b';
-import { serviceById } from '/xcount-store-guide/assets/data/services.mjs?v=my5wc13b';
-import { travel } from '/xcount-store-guide/assets/data/site.mjs?v=my5wc13b';
-import { parseCriteria, hasCriteria, save } from '/xcount-store-guide/assets/js/criteria.js?v=my5wc13b';
-import { track } from '/xcount-store-guide/assets/js/track.js?v=my5wc13b';
+import { recommend, groupResults, summariseReasons } from '/xcount-store-guide/assets/data/matching.mjs?v=my5xltd5';
+import { purposeById } from '/xcount-store-guide/assets/data/purposes.mjs?v=my5xltd5';
+import { serviceById } from '/xcount-store-guide/assets/data/services.mjs?v=my5xltd5';
+import { travel } from '/xcount-store-guide/assets/data/site.mjs?v=my5xltd5';
+import { parseCriteria, hasCriteria, save } from '/xcount-store-guide/assets/js/criteria.js?v=my5xltd5';
+import { track } from '/xcount-store-guide/assets/js/track.js?v=my5xltd5';
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -107,7 +107,7 @@ function renderTop(r) {
         <div class="l-stack-s">
           <p class="u-label">${esc(s.nameEn)} — ${esc(s.conceptEn)}</p>
           <h2 class="u-h2" style="margin-top:10px">${esc(s.name)}</h2>
-          <p class="u-small">${esc(s.positioning)}／メイントレーナー：${esc(s.trainer.name)}</p>
+          <p class="u-small">${esc(s.positioning)}／トレーナー：${esc(s.trainer.name)}</p>
           <p class="u-lead" style="margin-top:20px">${esc(s.concept)}</p>
           ${distanceBlock(r.distance)}
         </div>
