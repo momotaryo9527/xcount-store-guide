@@ -376,7 +376,11 @@ export const stores = [
       photo: null,
       video: null,
       profile: {
-        career: [],
+        career: [
+          '日本体育大学 体育学部 体育学科 卒業',
+          '東京のイタリアンレストランでシェフを務める',
+          '狩猟免許を取得',
+        ],
         licenses: [],
         specialties: ['運動初心者指導', '食事・栄養指導', 'コーチング', 'ランニング指導'],
         why: '',
