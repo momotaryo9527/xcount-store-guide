@@ -215,10 +215,54 @@ button { cursor: pointer; }
   text-decoration-color: var(--c-terra);
 }
 
+/* ------------------------------------------------------------------
+   見出しを一文字ずつ出す
+   motion.js が文字を span.ch に割り、--i に通し番号を入れる。
+   --t-char が一文字あたりの間隔。
+   ------------------------------------------------------------------ */
+.c-hero__copy { --t-char: 70ms; }
+
+/* おすすめ。一文字ずつ、静かに浮かび上がる。
+   display は変えない。inline-block にすると
+   （1）句点が行頭に来てしまう（禁則処理が効かなくなる）
+   （2）強調の下線が途切れる（inline-block には text-decoration が伝わらない）
+   の2つが起きる。どちらも実際に確認済み。
+   そのため動かすのは opacity だけにしている。 */
+@keyframes ch-rise { from { opacity: 0; } }
+.has-motion .is-charring .ch {
+  animation: 0.72s ease-out both ch-rise;
+  animation-delay: calc(var(--i) * var(--t-char));
+}
+
+/* タイプライター。ふわっとさせず、打たれるように出す。
+   step-end は使わない。遅延が 0.7s など特定の値になる文字で
+   最後まで透明のまま残る不具合が出た（Chromeで再現）。
+   ごく短い linear にすれば同じ見え方で、その問題が起きない。 */
+@keyframes ch-type { from { opacity: 0; } to { opacity: 1; } }
+.has-motion .is-typing .ch {
+  animation: 0.05s linear both ch-type;
+  animation-delay: calc(var(--i) * var(--t-char));
+}
+/* 打ち終わりに点滅するカーソル */
+@keyframes caret-blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes caret-show { from { opacity: 0; } }
+.has-motion .is-typing::after {
+  content: "";
+  display: inline-block;
+  width: 0.06em;
+  height: 0.82em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  background: currentColor;
+  animation:
+    0.01s linear calc(var(--n) * var(--t-char)) both caret-show,
+    0.9s steps(1, end) calc(var(--n) * var(--t-char)) infinite caret-blink;
+}
+
 /* 線が引かれる動き。文字が現れたあとに太くなる */
 @keyframes em-underline { from { text-decoration-thickness: 0; } }
 .has-motion .u-em {
-  animation: 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s both em-underline;
+  animation: 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1.6s both em-underline;
 }
 
 /* 濃いグリーンの面ではテラコッタが沈むので、参照デザインどおり金色にする。 */
@@ -1038,6 +1082,9 @@ body:has(.c-sticky[data-visible="true"]) { padding-bottom: 0; }
   .has-motion .hero-text,
   .has-motion .hero-drift,
   .has-motion .u-em,
+  .has-motion .is-charring .ch,
+  .has-motion .is-typing .ch,
+  .has-motion .is-typing::after,
   .has-motion .hero-fade,
   .has-motion .logo-in .c-logo__name,
   .has-motion .logo-in small,

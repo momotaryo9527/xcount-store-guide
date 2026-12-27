@@ -5,6 +5,51 @@
 
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+/**
+ * 見出しを一文字ずつ出す。
+ *
+ * 文字を <span> に割るので、読み上げが一文字ずつにならないよう
+ * 見出し全体に aria-label を付け、中身は読み上げ対象から外す。
+ * 文章そのものはHTMLに残るので、このスクリプトが動かなくても読める。
+ */
+function revealHeading(h) {
+  if (!h) return;
+  const mode = h.dataset.reveal;
+  if (mode !== 'chars' && mode !== 'typewriter') return;
+
+  // 読み上げ用に、割る前の文章を取っておく（<br> は読点に）
+  const label = [...h.childNodes]
+    .map((n) => (n.nodeName === 'BR' ? '　' : n.textContent))
+    .join('')
+    .trim();
+
+  let i = 0;
+  const wrap = (parent) => {
+    for (const node of [...parent.childNodes]) {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const frag = document.createDocumentFragment();
+        for (const ch of node.textContent) {
+          const span = document.createElement('span');
+          span.className = 'ch';
+          span.style.setProperty('--i', i);
+          span.textContent = ch;
+          frag.appendChild(span);
+          i += 1;
+        }
+        parent.replaceChild(frag, node);
+      } else if (node.nodeType === Node.ELEMENT_NODE && node.nodeName !== 'BR') {
+        wrap(node);
+      }
+    }
+  };
+  wrap(h);
+
+  h.setAttribute('aria-label', label);
+  for (const el of h.children) el.setAttribute('aria-hidden', 'true');
+  h.style.setProperty('--n', i);
+  h.classList.add(mode === 'typewriter' ? 'is-typing' : 'is-charring');
+}
+
 function start() {
   if (REDUCED.matches) return;
   if (!('IntersectionObserver' in window)) return;
@@ -19,6 +64,9 @@ function start() {
   if (art) art.classList.add('hero-drift');
   const heroImg = document.querySelector('.c-hero__media img');
   if (heroImg) heroImg.classList.add('hero-fade');
+
+  // 見出しを一文字ずつ出す。
+  revealHeading(document.querySelector('.c-hero__copy[data-reveal]'));
 
   // ロゴ。読み込み時に一度だけ。
   const logo = document.querySelector('.c-header .c-logo');

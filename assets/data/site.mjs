@@ -79,6 +79,14 @@ export const travel = {
   },
 };
 
+/**
+ * トップの見出しの出し方。
+ *  'chars'      … 一文字ずつ、ふわっと浮かび上がる（おすすめ）
+ *  'typewriter' … 一文字ずつ、カーソル付きで打たれる
+ *  'none'       … 一行まるごとフェード（以前の形）
+ */
+export const heroReveal = 'chars';
+
 export const legal = {
   updated: '2026-12-26',
   // 仮素材・未確認情報があることを明示するバナー。正式公開時に false にする。
