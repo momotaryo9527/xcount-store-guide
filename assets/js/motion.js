@@ -12,12 +12,13 @@ function start() {
   document.documentElement.classList.add('has-motion');
 
   // 冒頭。読み込み直後に動かす。
-  // 参照サイトを実際に読み込んで観察したところ、写真は最初から出ていて
-  // 動いていない。動くのは文字と、背景のグラフィックだけ。
+  // 写真は大きさを変えず、透明からゆっくり現れる。
   const intro = document.querySelector('.c-hero__intro');
   if (intro) intro.classList.add('hero-text');
   const art = document.querySelector('.c-rosette');
   if (art) art.classList.add('hero-drift');
+  const heroImg = document.querySelector('.c-hero__media img');
+  if (heroImg) heroImg.classList.add('hero-fade');
 
   // ロゴ。読み込み時に一度だけ。
   const logo = document.querySelector('.c-header .c-logo');

@@ -979,9 +979,12 @@ body:has(.c-sticky[data-visible="true"]) { padding-bottom: 0; }
 /* 冒頭の文字 */
 .has-motion .hero-text { animation: 2.2s ease-in-out both appear; }
 
-/* 冒頭の背景グラフィック。ゆっくり引いていく。
-   参照サイトでは写真は動かず、静かに置かれているだけだった。 */
+/* 冒頭の背景グラフィック。ゆっくり引いていく。 */
 .has-motion .hero-drift { animation: 24s ease-out both drift, 2.6s ease-in-out both appear; }
+
+/* 冒頭の写真。大きさは変えず、見えない状態からゆっくり現れる。
+   2.8秒は参照サイトが写真に使っていた時間。 */
+.has-motion .hero-fade { animation: 2.8s ease-in-out both appear; }
 
 /* ロゴ。字間が詰まりながら現れる。 */
 @keyframes logo-in {
@@ -1009,6 +1012,7 @@ body:has(.c-sticky[data-visible="true"]) { padding-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   .has-motion .hero-text,
   .has-motion .hero-drift,
+  .has-motion .hero-fade,
   .has-motion .logo-in .c-logo__name,
   .has-motion .logo-in small,
   .has-motion .reveal > *,
