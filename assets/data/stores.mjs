@@ -14,6 +14,8 @@
  *  未記載      … 未確認。推薦の加点はしない（対応不可という意味ではない）
  */
 
+import { greetings } from './greetings.mjs';
+
 export const stores = [
   // ----------------------------------------------------------
   {
@@ -72,6 +74,7 @@ export const stores = [
         career: ['日本体育大学 体育学部 体育学科 卒業', 'ダイエットスタジオ 店長を経て独立'],
         licenses: ['NSCA-CPT（全米認定パーソナルトレーナー）'],
         specialties: ['ウェイトトレーニング', '筋力・筋肉量向上', '専門的トレーニング'],
+        greeting: greetings.yamada,
         why: '',
         philosophy: '',
         message: '',
@@ -171,6 +174,7 @@ export const stores = [
         career: ['日本体育大学 体育学部 体育学科 卒業', 'T-balance 秋葉原店 店長', '2023年12月 清水町へ'],
         licenses: ['スポーツフードスペシャリスト'],
         specialties: ['マシンピラティス', 'ハンモックヨガ', '姿勢改善', '食事・栄養指導'],
+        greeting: greetings.otani,
         why: '',
         philosophy: '',
         message: '',
@@ -252,6 +256,7 @@ export const stores = [
         career: ['青山学院大学 国際政治経済学部 卒業', '都内の施術系店舗を経てトレーナーへ'],
         licenses: [], // 既存公式サイトに資格の記載なし
         specialties: ['機能的トレーニング', 'コンディショニング', '姿勢改善'],
+        greeting: greetings.shimizu,
         why: '',
         philosophy: '',
         message: '',
