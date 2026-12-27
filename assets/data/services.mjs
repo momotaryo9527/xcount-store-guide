@@ -1,0 +1,46 @@
+// 「サービスから探す」の選択肢。
+// stores.mjs の services（配列）に id が入っている店舗が対応店舗になる。
+export const serviceGroups = [
+  {
+    id: 'training',
+    label: 'トレーニング',
+    labelEn: 'TRAINING',
+    items: [
+      { id: 'bench_press', label: 'ベンチプレス' },
+      { id: 'weight', label: 'ウェイトトレーニング' },
+      { id: 'trx', label: 'TRX' },
+      { id: 'rowing', label: 'ローイング' },
+      { id: 'bungee', label: 'バンジーフィットネス' },
+    ],
+  },
+  {
+    id: 'bodywork',
+    label: 'ボディワーク・ケア',
+    labelEn: 'BODYWORK',
+    items: [
+      { id: 'machine_pilates', label: 'マシンピラティス' },
+      { id: 'hammock_yoga', label: 'ハンモックヨガ' },
+      { id: 'conditioning', label: 'コンディショニング' },
+      { id: 'stretch_care', label: 'ストレッチ・ボディケア' },
+      { id: 'beauty_conditioning', label: '美容コンディショニング' },
+    ],
+  },
+  {
+    id: 'support',
+    label: '指導・サポート',
+    labelEn: 'SUPPORT',
+    items: [
+      { id: 'coaching_exercise', label: '運動指導' },
+      { id: 'habit_support', label: '運動習慣化サポート' },
+      { id: 'nutrition', label: '食事・栄養指導' },
+      { id: 'mental', label: 'メンタルコーチング' },
+      { id: 'running', label: 'ランニング指導' },
+    ],
+  },
+];
+
+export const services = serviceGroups.flatMap((g) =>
+  g.items.map((it) => ({ ...it, groupId: g.id, groupLabel: g.label })),
+);
+
+export const serviceById = Object.fromEntries(services.map((s) => [s.id, s]));

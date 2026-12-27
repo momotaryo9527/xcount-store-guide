@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>距離から探す｜Xcount Fitness 店舗ガイド</title>
+<meta name="description" content="ご自宅や職場から通いやすいXcount Fitnessの店舗を探します。">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://momotaryo9527.github.io/xcount-store-guide/finder/location/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Xcount Fitness 店舗ガイド">
+<meta property="og:title" content="距離から探す">
+<meta property="og:description" content="ご自宅や職場から通いやすいXcount Fitnessの店舗を探します。">
+<meta property="og:url" content="https://momotaryo9527.github.io/xcount-store-guide/finder/location/">
+<meta property="og:image" content="https://momotaryo9527.github.io/xcount-store-guide/assets/img/finder-hero.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#365747">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Noto+Serif+JP:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="/xcount-store-guide/assets/css/site.css">
+<link rel="icon" href="/xcount-store-guide/assets/favicon.svg" type="image/svg+xml">
+
+</head>
+<body>
+<div class="c-preview-bar">これは制作中のプレビューです。写真はすべてイメージ写真で、実際の店舗・トレーナーではありません。料金・営業時間などは確認中の情報を含みます。</div>
+<header class="c-header">
+    <div class="c-header__inner">
+      <a class="c-logo" href="/xcount-store-guide/">XCOUNT<small>店舗ガイド</small></a>
+      <nav class="c-nav" aria-label="メインメニュー">
+        <a href="/xcount-store-guide/">ホーム</a>
+        <a href="/xcount-store-guide/finder/" aria-current="page">自分に合った店舗を探す</a>
+        <a href="/xcount-store-guide/stores/">すべての店舗</a>
+      </nav>
+      <button class="c-burger" type="button" aria-expanded="false" aria-controls="drawer" data-drawer-toggle>
+        <span></span><span></span>
+        <span class="u-visually-hidden">メニューを開く</span>
+      </button>
+    </div>
+    <div class="c-drawer" id="drawer" data-open="false">
+      <ul>
+        <li><a href="/xcount-store-guide/">ホーム<span class="u-label">HOME</span></a></li>
+        <li><a href="/xcount-store-guide/finder/" aria-current="page">自分に合った店舗を探す<span class="u-label">FIND</span></a></li>
+        <li><a href="/xcount-store-guide/stores/">すべての店舗<span class="u-label">STUDIOS</span></a></li>
+      </ul>
+    </div>
+  </header>
+<main id="main">
+
+<section class="l-section l-section--tight">
+  <div class="l-narrow">
+    <ol class="c-steps"><li aria-current="step">01 LOCATION</li><li>02 RESULT</li></ol>
+    <div class="l-stack-s" style="margin-top:34px">
+      <h1 class="u-display">どこから通いますか。</h1>
+      <p class="u-lead">ご自宅や職場の住所、地名、駅名などを入力してください。位置を調べるために、入力した文字列は国土地理院の地名検索APIへ送信されます。当社のサーバーへ送ることも、保存することもありません。</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-bottom:var(--gap-section)">
+  <div class="l-narrow">
+    <form id="location-form" class="l-stack" novalidate>
+      <div>
+        <label class="c-field" for="origin-q">
+          <span class="c-field__label">住所・地名・駅名</span>
+          <input class="c-input" id="origin-q" name="q" type="search" autocomplete="off"
+                 placeholder="例：静岡県三島市一番町、長泉なめり駅">
+        </label>
+        <p class="u-note" style="margin-top:14px">※ 郵便番号からの検索には対応していません。市町名や町名でお探しください。</p>
+        <div style="margin-top:18px" class="l-stack-s">
+          <button class="c-btn c-btn--ghost" type="button" id="btn-search">この場所で探す</button>
+          <button class="c-btn c-btn--ghost" type="button" id="btn-geo">現在地を使う</button>
+        </div>
+        <p class="u-small" id="origin-status" role="status" aria-live="polite" style="margin-top:16px"></p>
+        <div id="origin-candidates" style="margin-top:18px"></div>
+      </div>
+
+      <fieldset class="c-fieldset">
+        <legend class="c-field__label">交通手段</legend>
+        <div class="c-choices c-choices--2" style="margin-top:12px">
+          <label class="c-choice">
+        <input type="radio" name="mode" value="car" checked>
+        <span class="c-choice__box" aria-hidden="true"></span>
+        <span class="c-choice__text">自動車<span class="c-choice__note">市街地の一般道を想定</span></span>
+      </label>
+          <label class="c-choice">
+        <input type="radio" name="mode" value="bicycle">
+        <span class="c-choice__box" aria-hidden="true"></span>
+        <span class="c-choice__text">自転車<span class="c-choice__note">平坦な道を想定</span></span>
+      </label>
+          <label class="c-choice">
+        <input type="radio" name="mode" value="walk">
+        <span class="c-choice__box" aria-hidden="true"></span>
+        <span class="c-choice__text">徒歩<span class="c-choice__note">信号待ちを含まない</span></span>
+      </label>
+          <label class="c-choice">
+        <input type="radio" name="mode" value="transit">
+        <span class="c-choice__box" aria-hidden="true"></span>
+        <span class="c-choice__text">公共交通機関<span class="c-choice__note">乗り継ぎは経路検索サービスでご確認ください</span></span>
+      </label>
+        </div>
+      </fieldset>
+
+      <div>
+        <button class="c-btn c-btn--block" type="submit" id="btn-location-go" disabled aria-disabled="true">通いやすい店舗を見る</button>
+        <p class="u-note" style="margin-top:18px">
+          ※ 表示する距離は直線距離です。所要時間は直線距離に迂回のぶんを見込んだ推定値で、実測値でも、リアルタイムの交通情報でもありません。
+          実際の経路と所要時間は、結果画面の地図サービスへのリンクからご確認ください。
+        </p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="l-section l-section--tight l-section--warm">
+  <div class="l-narrow">
+    <p class="u-small">住所の検索には国土地理院の地名検索APIを利用しています。現在地（位置情報）は端末の中だけで使い、外部へは送信しません。検索結果の座標は、結果画面に引き継ぐためURLに含まれます。</p>
+    <p style="margin-top:24px"><a class="c-link" href="/xcount-store-guide/finder/">ほかの探し方に戻る</a></p>
+  </div>
+</section>
+
+</main>
+<footer class="c-footer">
+    <div class="l-wrap">
+      <div class="c-footer__grid">
+        <div>
+          <p class="c-logo" style="color:var(--c-ivory)">XCOUNT<small style="color:var(--c-beige)">店舗ガイド</small></p>
+          <p class="u-small" style="margin-top:22px;max-width:28em">静岡県東部の4店舗から、あなたの目的・からだの悩み・通いやすさに合うXcount Fitnessの店舗とトレーナーを探せる店舗ガイドです。</p>
+        </div>
+        <div>
+          <p class="u-label">STUDIOS</p>
+          <ul style="margin-top:20px">
+          <li><a href="/xcount-store-guide/stores/kumeda/">久米田店</a></li>
+          <li><a href="/xcount-store-guide/stores/tamagawa/">玉川店</a></li>
+          <li><a href="/xcount-store-guide/stores/fushimi/">伏見店</a></li>
+          <li><a href="/xcount-store-guide/stores/numazu/">沼津店 ＆ 8CAFE</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="u-label">LINKS</p>
+          <ul style="margin-top:20px">
+            <li><a href="/xcount-store-guide/finder/">自分に合った店舗を探す</a></li>
+            <li><a href="https://xcountfit.com/" target="_blank" rel="noopener">公式サイト</a></li>
+            <li><a href="https://www.instagram.com/xcount.personal/" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="/xcount-store-guide/privacy/">プライバシーについて</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="c-footer__meta">
+        <span>株式会社8count</span>
+        <span>最終更新 2026-12-26</span>
+      </div>
+    </div>
+  </footer>
+<dialog class="c-modal" id="booking-modal">
+  <form method="dialog"><button class="c-modal__close" aria-label="閉じる">閉じる ×</button></form>
+  <div class="c-modal__body l-stack-s">
+    <p class="u-label">BOOKING</p>
+    <h2 class="u-h3">体験予約は準備中です</h2>
+    <p class="u-small" id="booking-modal-note"></p>
+    <p style="margin-top:20px"><a class="c-btn c-btn--ghost c-btn--block" href="https://www.instagram.com/xcount.personal/" target="_blank" rel="noopener">InstagramのDMで問い合わせる</a></p>
+    <p id="booking-modal-tel"></p>
+  </div>
+</dialog>
+<script type="module" src="/xcount-store-guide/assets/js/site.js"></script>
+<script type="module" src="/xcount-store-guide/assets/js/finder-location.js"></script>
+
+</body>
+</html>
