@@ -33,7 +33,10 @@ export const serviceGroups = [
       { id: 'coaching_exercise', label: '運動指導' },
       { id: 'habit_support', label: '運動習慣化サポート' },
       { id: 'nutrition', label: '食事・栄養指導' },
-      { id: 'mental', label: 'メンタルコーチング' },
+      // 「メンタル」を外した。心の治療やカウンセリングと読まれる余地があり、
+      // ほかの項目が「何をするか」を書いているのとも揃わなかった
+      // （RYOさん指示 2026-12-27）。idは参照元が多いので 'mental' のまま。
+      { id: 'mental', label: 'コーチング' },
       { id: 'running', label: 'ランニング指導' },
     ],
   },

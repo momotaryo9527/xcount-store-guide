@@ -1,6 +1,6 @@
-import { site } from '/xcount-store-guide/assets/data/site.mjs?v=my5yg1sw';
-import { goToResult } from '/xcount-store-guide/assets/js/criteria.js?v=my5yg1sw';
-import { track } from '/xcount-store-guide/assets/js/track.js?v=my5yg1sw';
+import { site } from '/xcount-store-guide/assets/data/site.mjs?v=my5ynsia';
+import { goToResult } from '/xcount-store-guide/assets/js/criteria.js?v=my5ynsia';
+import { track } from '/xcount-store-guide/assets/js/track.js?v=my5ynsia';
 
 const form = document.getElementById('location-form');
 const input = document.getElementById('origin-q');
