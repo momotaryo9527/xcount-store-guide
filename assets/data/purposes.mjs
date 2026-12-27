@@ -48,7 +48,7 @@ export const purposeGroups = [
       { id: 'running', label: 'ランニング能力を上げたい' },
       { id: 'pilates', label: 'ピラティスをしたい' },
       { id: 'yoga', label: 'ヨガをしたい' },
-      { id: 'mental', label: 'メンタル面もサポートしてほしい', note: '目標設定や行動の習慣づけを含む' },
+      { id: 'mental', label: '気持ちの面も支えてほしい', note: '目標設定や行動の習慣づけを含む' },
       { id: 'sports', label: 'スポーツのパフォーマンスを上げたい' },
     ],
   },
