@@ -30,6 +30,10 @@
   --c-gold: #e3c08f;        /* 参照デザインの金色。暗い面で使う */
   --c-red: #a81f19;         /* 見出しの強調。参照デザインの #a81f19 */
 
+  /* 動きの時間。ここだけ変えれば全体に効く */
+  --t-hero-photo: 5s;       /* 冒頭の写真が現れるまで */
+  --t-hero-text: 2.2s;      /* 冒頭の文字 */
+
   --c-bg: var(--c-ivory);
   --c-text: var(--c-charcoal);
   --c-muted: var(--c-charcoal-soft);
@@ -977,14 +981,14 @@ body:has(.c-sticky[data-visible="true"]) { padding-bottom: 0; }
 @keyframes drift  { from { transform: scale(1.04); } }
 
 /* 冒頭の文字 */
-.has-motion .hero-text { animation: 2.2s ease-in-out both appear; }
+.has-motion .hero-text { animation: var(--t-hero-text) ease-in-out both appear; }
 
 /* 冒頭の背景グラフィック。ゆっくり引いていく。 */
 .has-motion .hero-drift { animation: 24s ease-out both drift, 2.6s ease-in-out both appear; }
 
 /* 冒頭の写真。大きさは変えず、見えない状態からゆっくり現れる。
-   2.8秒は参照サイトが写真に使っていた時間。 */
-.has-motion .hero-fade { animation: 2.8s ease-in-out both appear; }
+   秒数は --t-hero-photo（トークン）で調整する。 */
+.has-motion .hero-fade { animation: var(--t-hero-photo) ease-in-out both appear; }
 
 /* ロゴ。字間が詰まりながら現れる。 */
 @keyframes logo-in {
