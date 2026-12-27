@@ -28,6 +28,7 @@
   --c-terra: #a66d4f;       /* --color-terra。アクセント */
   --c-terra-deep: #8d573b;  /* 文字に使うときの濃いめ */
   --c-gold: #e3c08f;        /* 参照デザインの金色。暗い面で使う */
+  --c-red: #a81f19;         /* 見出しの強調。参照デザインの #a81f19 */
 
   --c-bg: var(--c-ivory);
   --c-text: var(--c-charcoal);
@@ -187,6 +188,13 @@ button { cursor: pointer; }
 
 /* 暗い面の上では同じ金色のまま。白地と見分けがつくよう太さだけ保つ。 */
 .u-label--plain::before { display: none; }
+
+/* 見出しのなかの一語を強調する。参照デザインの作り。
+   明るい地でのコントラストは 5.5:1 以上（AA）。 */
+.u-em {
+  font-style: normal;
+  color: var(--c-red);
+}
 
 /* 濃いグリーンの面ではテラコッタが沈むので、参照デザインどおり金色にする。 */
 .l-section--forest .u-label::before,
@@ -930,4 +938,38 @@ body:has(.c-sticky[data-visible="true"]) { padding-bottom: 0; }
   font-size: var(--fs-small);
   color: var(--c-muted);
   line-height: 2;
+}
+
+
+/* ---------- 19. 動き ---------- */
+/* 参照デザイン（docs/DESIGN_SOURCE.md）のキーフレームと時間をそのまま使う。
+   .has-motion は motion.js が付ける。JSが動かなければ何も隠れない。 */
+
+@keyframes enter  { from { opacity: 0; transform: translateY(10px); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes settle { from { opacity: 0; transform: translateY(6px); } }
+@keyframes drift  { from { transform: scale(1.04); } }
+
+/* 冒頭の文字 */
+.has-motion .hero-text { animation: 2.2s ease-in-out both appear; }
+
+/* 冒頭の写真。ゆっくり引いていく */
+.has-motion .hero-drift { animation: 24s ease-out both drift; }
+
+/* 各セクション。画面に入るまで隠し、入ったら中身を出す */
+.has-motion .reveal > * { opacity: 0; }
+.has-motion .reveal.in > * {
+  opacity: 1;
+  animation: 1.6s ease-out both settle;
+}
+
+/* 動きが苦手な方の設定を尊重する */
+@media (prefers-reduced-motion: reduce) {
+  .has-motion .hero-text,
+  .has-motion .hero-drift,
+  .has-motion .reveal > *,
+  .has-motion .reveal.in > * {
+    animation: none !important;
+    opacity: 1;
+  }
 }
