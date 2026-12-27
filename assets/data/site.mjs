@@ -6,7 +6,7 @@ export const site = {
   company: '株式会社8count',
   tagline: 'あなたに合う場所。あなたに合う人。',
   description:
-    '静岡県東部の4店舗から、あなたの目的・からだの悩み・通いやすさに合うXcount Fitnessの店舗とトレーナーを探せる店舗ガイドです。',
+    '静岡県東部の4店舗から、あなたの目的・からだの気になるところ・通いやすさに合うXcount Fitnessの店舗とトレーナーを探せる店舗ガイドです。',
 
   // 公開URL。デプロイ先が決まったら書き換える（canonical / OGP / sitemap に使われる）
   baseUrl: 'https://momotaryo9527.github.io/xcount-store-guide',

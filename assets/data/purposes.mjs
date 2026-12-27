@@ -20,7 +20,7 @@ export const purposeGroups = [
     items: [
       { id: 'posture', label: '姿勢を改善したい' },
       { id: 'alignment', label: '身体の左右差やバランスが気になる' },
-      { id: 'body_issues', label: '身体の悩み・不調がある', note: '肩や腰など、気になるところがある' },
+      { id: 'body_issues', label: '肩や腰まわりが気になる', note: '重さや動かしにくさを感じるところがある' },
       { id: 'flexibility', label: '柔軟性・可動域を上げたい' },
       { id: 'conditioning', label: 'コンディショニングをしたい' },
       { id: 'movement', label: '身体機能・動作を改善したい' },

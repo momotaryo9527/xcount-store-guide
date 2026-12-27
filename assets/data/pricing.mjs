@@ -1,11 +1,11 @@
 // 料金。既存公式サイト（https://xcountfit.com/menu/ 2026-12-26 確認）の掲載値。
 // 本文と料金表画像（2025年10月アップロード）の両方を照合し、金額はすべて一致した。
-// verified: true は「出典がある」という意味で、「最新であることを確認した」という意味ではない。
-// 店舗ごとの差の有無は未確認（docs/OPEN_QUESTIONS.md B2）。
+// さらに 2026-12-27、RYOさんから「料金の変更なし」と確認を得ている。
+// 店舗ごとの差の有無は未確認のまま（docs/OPEN_QUESTIONS.md B2）。
 export const pricing = {
   verified: true,
   source: 'https://xcountfit.com/menu/',
-  checkedOn: '2026-12-26',
+  checkedOn: '2026-12-27',
   perStore: false, // 店舗別の料金差が確認できたら true にして store ごとに上書きする
   // 店舗別の料金差は未確認のため、4店舗共通の1セットとして掲載している（docs/OPEN_QUESTIONS.md B2）
   notice:
