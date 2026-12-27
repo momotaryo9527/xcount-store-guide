@@ -1,15 +1,14 @@
 // 料金。既存公式サイト（https://xcountfit.com/menu/ 2026-12-26 確認）の掲載値。
 // 本文と料金表画像（2025年10月アップロード）の両方を照合し、金額はすべて一致した。
-// さらに 2026-12-27、RYOさんから「料金の変更なし」と確認を得ている。
-// 店舗ごとの差の有無は未確認のまま（docs/OPEN_QUESTIONS.md B2）。
+// さらに 2026-12-27、RYOさんから「料金の変更なし」「4店舗とも同じ」と確認を得ている。
 export const pricing = {
   verified: true,
   source: 'https://xcountfit.com/menu/',
   checkedOn: '2026-12-27',
-  perStore: false, // 店舗別の料金差が確認できたら true にして store ごとに上書きする
-  // 店舗別の料金差は未確認のため、4店舗共通の1セットとして掲載している（docs/OPEN_QUESTIONS.md B2）
-  notice:
-    '料金は4店舗共通として掲載しています。店舗ごとの違いがある場合は、体験時にトレーナーがご説明します。',
+  // 4店舗とも同額（RYOさん確認 2026-12-27）。
+  // 将来どこかの店舗だけ変えるときは true にして store ごとに上書きする
+  perStore: false,
+  notice: '料金は4店舗とも同じです。',
 
   first: [
     { label: '初回体験', value: '3,500円', note: 'お一人様1回のみ' },
