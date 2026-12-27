@@ -348,19 +348,49 @@ button { cursor: pointer; }
 }
 
 .c-logo {
-  font-family: var(--f-en);
-  font-size: 17px;
-  letter-spacing: 0.3em;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--c-forest);
   white-space: nowrap;
+}
+
+/* XCOUNT に添えるマーク。冒頭のロゼットと同じ作り。 */
+.c-logo__mark {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+.c-logo__mark svg { width: 100%; height: 100%; display: block; }
+
+.c-logo__name {
+  display: block;
+  font-family: var(--f-en);
+  font-size: 18px;
+  letter-spacing: 0.3em;
+  /* 社名なので、ひとまわり強く見せる */
+  font-weight: 600;
 }
 .c-logo small {
   display: block;
   font-family: var(--f-jp);
-  font-size: 9px;
-  letter-spacing: 0.22em;
+  font-size: 10px;
+  letter-spacing: 0.14em;
   color: var(--c-olive-ink);
-  margin-top: 2px;
+  margin-top: 3px;
+  font-weight: 400;
+}
+/* 何の店かが先に目に入るように、こちらだけ濃くする */
+.c-logo small strong { font-weight: 500; color: var(--c-forest); }
+.c-logo--plain small strong { color: inherit; }
+/* フッターなど、マークを置かない場所 */
+.c-logo--plain { gap: 0; }
+
+@media (min-width: 768px) {
+  .c-logo__mark { width: 34px; height: 34px; }
+  .c-logo__name { font-size: 20px; }
+  .c-logo small { font-size: 10px; }
 }
 
 .c-nav {
@@ -843,15 +873,21 @@ body:has(.c-sticky[data-visible="true"]) { padding-bottom: 0; }
 }
 
 /* ---------- 16. プレビュー帯 ---------- */
+/* 最下部に置く。読み終えた人が見る位置。 */
 .c-preview-bar {
   background: var(--c-beige-deep);
   color: var(--c-charcoal);
   font-size: 12px;
   line-height: 1.8;
   letter-spacing: 0.06em;
-  padding: 12px var(--pad-x);
+  padding: 18px var(--pad-x);
   text-align: center;
-  border-bottom: 1px solid var(--c-rule-strong);
+  border-top: 1px solid var(--c-rule-strong);
+}
+
+/* 画面下に固定CTAが出る幅では、その分だけ下を空ける */
+@media (max-width: 767px) {
+  .c-preview-bar { padding-bottom: calc(18px + var(--btn-h, 54px)); }
 }
 
 /* ---------- 17. 地図 ---------- */
