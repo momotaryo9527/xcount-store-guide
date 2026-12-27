@@ -26,6 +26,8 @@ export const stores = [
     conceptEn: 'SPECIALIZED PERSONAL TRAINING',
     positioning: '専門性・本格的な身体づくり',
     catchphrase: '重さと向き合う時間が、\n身体をいちばん速く変える。',
+    // 見出しのなかで際立たせる語（帯が付く）
+    catchphraseEm: 'いちばん速く',
     concept:
       '扱える重さが増えると、身体つきも、立ち姿も変わっていきます。久米田店は、ベンチプレスをはじめとしたウェイトトレーニングの設備を備え、専門性の高い指導で本格的な身体づくりに取り組む店舗です。目的と現在地をはっきりさせ、やるべきことを絞って積み上げていきます。',
     forWhom: [
@@ -90,7 +92,7 @@ export const stores = [
       tel: { value: '070-8514-8008', verified: true },
       hours: { value: '7:00 – 23:00', verified: true, note: '時間外もご相談に応じます。' },
       closed: { value: '年中無休', verified: true, note: '年末年始は営業時間が変わる場合があります。' },
-      parking: { value: '専用駐車場あり', verified: true, note: '駐車可能台数は確認中です。' },
+      parking: { value: '店舗前に専用駐車場あり', verified: true, note: '駐車可能台数は確認中です。' },
       transit: { value: '', verified: false },
     },
     photos: { hero: 'kumeda-hero', gallery: ['kumeda-01', 'kumeda-02', 'kumeda-03'] },
@@ -109,6 +111,8 @@ export const stores = [
     conceptEn: 'MOVEMENT & VARIETY',
     positioning: '多様性・運動の楽しさ',
     catchphrase: '選べる運動が多いほど、\n続く理由も増えていく。',
+    // 見出しのなかで際立たせる語（帯が付く）
+    catchphraseEm: '続く理由',
     concept:
       'ハンモックヨガ、マシンピラティス、バンジーフィットネス、TRX。玉川店には、身体の動かし方そのものが違う運動が揃っています。きょうの体調や気分に合わせて選べるから、飽きずに続けられる。整えることと鍛えることを、同じ場所で行き来できる店舗です。',
     forWhom: [
@@ -181,7 +185,7 @@ export const stores = [
       tel: { value: '080-6762-7829', verified: true },
       hours: { value: '7:00 – 23:00', verified: true, note: '時間外もご相談に応じます。' },
       closed: { value: '年中無休', verified: true, note: '年末年始は営業時間が変わる場合があります。' },
-      parking: { value: '専用駐車場あり', verified: true, note: '駐車可能台数は確認中です。' },
+      parking: { value: '店舗前に専用駐車場あり', verified: true, note: '駐車可能台数は確認中です。' },
       transit: { value: '', verified: false },
     },
     photos: { hero: 'tamagawa-hero', gallery: ['tamagawa-01', 'tamagawa-02', 'tamagawa-03'] },
@@ -200,6 +204,8 @@ export const stores = [
     conceptEn: 'FUNCTIONAL TRAINING & CONDITIONING',
     positioning: '身体を整える・鍛える',
     catchphrase: '整えてから鍛える。\n順番を間違えないために。',
+    // 見出しのなかで際立たせる語（帯が付く）
+    catchphraseEm: '整えてから',
     concept:
       '痛みや動きにくさを抱えたまま負荷をかけても、思うようには変わりません。伏見店は、TRXやローイングを使った機能的なトレーニングと、コンディショニングを組み合わせる店舗です。姿勢を整え、動ける身体をつくってから、鍛える段階へ進みます。',
     forWhom: [
@@ -260,7 +266,7 @@ export const stores = [
       tel: { value: '080-6762-7829', verified: true },
       hours: { value: '7:00 – 23:00', verified: true, note: '時間外もご相談に応じます。' },
       closed: { value: '年中無休', verified: true, note: '年末年始は営業時間が変わる場合があります。' },
-      parking: { value: '専用駐車場あり', verified: true, note: '駐車可能台数は確認中です。' },
+      parking: { value: '店舗前に専用駐車場あり', verified: true, note: '駐車可能台数は確認中です。' },
       transit: { value: '', verified: false },
     },
     photos: { hero: 'fushimi-hero', gallery: ['fushimi-01', 'fushimi-02', 'fushimi-03'] },
@@ -279,6 +285,8 @@ export const stores = [
     conceptEn: 'HOLISTIC HEALTH & LIFESTYLE',
     positioning: '運動・食事・心・生活習慣',
     catchphrase: 'ジムの中だけで\n終わらない健康を。',
+    // 見出しのなかで際立たせる語（帯が付く）
+    catchphraseEm: '終わらない',
     concept:
       '週に一度の運動より、毎日の暮らしのほうが身体をつくります。沼津店は、大きな器具に頼らず、家でも続けられる運動からはじめる店舗です。身体のケア、食事、心の整え方までを一緒に見ていきます。併設の8CAFEがあるから、栄養の話をその場の一食につなげられます。',
     forWhom: [
@@ -383,7 +391,7 @@ export const stores = [
       tel: { value: '080-6762-7829', verified: true },
       hours: { value: '8:00 – 23:00', verified: true },
       closed: { value: '年中無休', verified: true, note: '年末年始は営業時間が変わる場合があります。' },
-      parking: { value: '隣接駐車場あり', verified: false, note: '台数は確認中です。' },
+      parking: { value: '店舗横に8台', verified: true, note: '' },
       transit: { value: '', verified: false },
       note: '8CAFEは同じ建物の1階です。',
     },

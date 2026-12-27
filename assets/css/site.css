@@ -193,11 +193,32 @@ button { cursor: pointer; }
 /* 暗い面の上では同じ金色のまま。白地と見分けがつくよう太さだけ保つ。 */
 .u-label--plain::before { display: none; }
 
-/* 見出しのなかの一語を強調する。参照デザインの作り。
-   明るい地でのコントラストは 5.5:1 以上（AA）。 */
+/* 見出しのなかの一語を強調する。
+   赤にしたうえで、太い下線を文字の下半分に重ねる。
+   疑似要素ではなく text-decoration を使うのは、行をまたいでも
+   自然に折り返すため（inline-block にすると語が塊になって行が崩れる）。
+   グラデーションは使っていない。 */
 .u-em {
   font-style: normal;
   color: var(--c-red);
+  text-decoration-line: underline;
+  text-decoration-color: var(--c-gold);
+  text-decoration-thickness: 0.3em;
+  text-underline-offset: -0.04em;
+  text-decoration-skip-ink: none;
+}
+
+/* 濃いグリーンの面や写真の上。赤は沈むので文字は明るいまま、線だけ効かせる */
+.l-section--forest .u-em,
+.c-hero__body .u-em {
+  color: inherit;
+  text-decoration-color: var(--c-terra);
+}
+
+/* 線が引かれる動き。文字が現れたあとに太くなる */
+@keyframes em-underline { from { text-decoration-thickness: 0; } }
+.has-motion .u-em {
+  animation: 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s both em-underline;
 }
 
 /* 濃いグリーンの面ではテラコッタが沈むので、参照デザインどおり金色にする。 */
@@ -1016,6 +1037,7 @@ body:has(.c-sticky[data-visible="true"]) { padding-bottom: 0; }
 @media (prefers-reduced-motion: reduce) {
   .has-motion .hero-text,
   .has-motion .hero-drift,
+  .has-motion .u-em,
   .has-motion .hero-fade,
   .has-motion .logo-in .c-logo__name,
   .has-motion .logo-in small,
