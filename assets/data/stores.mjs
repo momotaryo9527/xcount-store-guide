@@ -146,6 +146,7 @@ export const stores = [
       'マシンピラティス・ハンモックヨガ・バンジーフィットネスは4店舗のなかで玉川店のみ。運動の種類の多さが、そのまま続けやすさになっている店舗です。',
     services: [
       'machine_pilates',
+      'group_lesson',
       'hammock_yoga',
       'bungee',
       'trx',

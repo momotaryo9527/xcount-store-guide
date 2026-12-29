@@ -19,6 +19,10 @@ export const serviceGroups = [
     labelEn: 'BODYWORK',
     items: [
       { id: 'machine_pilates', label: 'マシンピラティス' },
+      // 玉川店で提供（RYOさん確認 2026-12-29）。何のレッスンか分かるよう
+      // 「グループレッスン」ではなく種目を頭に付けている。
+      // 内容の詳細と料金の扱いは未確認（docs/OPEN_QUESTIONS.md J1）
+      { id: 'group_lesson', label: 'ピラティスのグループレッスン' },
       { id: 'hammock_yoga', label: 'ハンモックヨガ' },
       { id: 'conditioning', label: 'コンディショニング' },
       { id: 'stretch_care', label: 'ストレッチ・ボディケア' },

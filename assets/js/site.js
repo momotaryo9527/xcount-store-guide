@@ -1,5 +1,5 @@
-import { site } from '/xcount-store-guide/assets/data/site.mjs?v=my80rqom';
-import { track } from '/xcount-store-guide/assets/js/track.js?v=my80rqom';
+import { site } from '/xcount-store-guide/assets/data/site.mjs?v=my813opx';
+import { track } from '/xcount-store-guide/assets/js/track.js?v=my813opx';
 
 /* --- ドロワー --- */
 const toggle = document.querySelector('[data-drawer-toggle]');
@@ -50,7 +50,7 @@ for (const btn of document.querySelectorAll('[data-booking]')) {
     btn.addEventListener('click', async () => {
       track('booking_click', { store: storeId, connected: false });
       // 店舗データは、押されたときだけ読み込む（トップページでは読み込まない）
-      const { storeById } = await import('/xcount-store-guide/assets/data/stores.mjs?v=my80rqom');
+      const { storeById } = await import('/xcount-store-guide/assets/data/stores.mjs?v=my813opx');
       const store = storeById[storeId];
       if (modalNote) modalNote.textContent = site.booking.fallbackNote;
       if (modalTel) {
