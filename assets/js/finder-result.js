@@ -1,9 +1,9 @@
-import { recommend, groupResults, summariseReasons } from '/xcount-store-guide/assets/data/matching.mjs?v=my5ziwcs';
-import { purposeById } from '/xcount-store-guide/assets/data/purposes.mjs?v=my5ziwcs';
-import { serviceById } from '/xcount-store-guide/assets/data/services.mjs?v=my5ziwcs';
-import { travel } from '/xcount-store-guide/assets/data/site.mjs?v=my5ziwcs';
-import { parseCriteria, hasCriteria, save } from '/xcount-store-guide/assets/js/criteria.js?v=my5ziwcs';
-import { track } from '/xcount-store-guide/assets/js/track.js?v=my5ziwcs';
+import { recommend, groupResults, summariseReasons } from '/xcount-store-guide/assets/data/matching.mjs?v=my7xwsh0';
+import { purposeById } from '/xcount-store-guide/assets/data/purposes.mjs?v=my7xwsh0';
+import { serviceById } from '/xcount-store-guide/assets/data/services.mjs?v=my7xwsh0';
+import { travel } from '/xcount-store-guide/assets/data/site.mjs?v=my7xwsh0';
+import { parseCriteria, hasCriteria, save } from '/xcount-store-guide/assets/js/criteria.js?v=my7xwsh0';
+import { track } from '/xcount-store-guide/assets/js/track.js?v=my7xwsh0';
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -107,7 +107,7 @@ function renderTop(r) {
         <div class="l-stack-s">
           <p class="u-label">${esc(s.nameEn)} — ${esc(s.conceptEn)}</p>
           <h2 class="u-h2" style="margin-top:10px">${esc(s.name)}</h2>
-          <p class="u-small">${esc(s.positioning)}／トレーナー：${esc(s.trainer.name)}</p>
+          <p class="u-small">${esc(s.mainPurpose)}｜${esc(s.positioning)}／トレーナー：${esc(s.trainer.name)}</p>
           <p class="u-lead" style="margin-top:20px">${esc(s.concept)}</p>
           ${distanceBlock(r.distance)}
         </div>
@@ -149,7 +149,7 @@ function renderOther(r, i, { heading }) {
         <div class="l-stack-s">
           <p class="u-label">${esc(s.conceptEn)}</p>
           <h3 class="u-h3" style="margin-top:8px;font-size:var(--fs-h2)">${esc(s.name)}</h3>
-          <p class="u-small">${esc(s.positioning)}／${esc(s.trainer.name)}</p>
+          <p class="u-small">${esc(s.mainPurpose)}｜${esc(s.positioning)}／${esc(s.trainer.name)}</p>
           <p class="u-small" style="margin-top:14px">${esc(s.differentiator)}</p>
           ${distanceBlock(r.distance)}
           ${reasonList(r.reasons, s)}

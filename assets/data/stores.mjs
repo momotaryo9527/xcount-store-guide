@@ -27,6 +27,8 @@ export const stores = [
     nameEn: 'KUMEDA',
     conceptEn: 'SPECIALIZED PERSONAL TRAINING',
     positioning: '専門性・本格的な身体づくり',
+    // 店舗の主目的（山田さん指示 2026-12-29）
+    mainPurpose: 'ダイエット',
     catchphrase: '重さと向き合う時間が、\n身体をいちばん速く変える。',
     // 見出しのなかで際立たせる語（帯が付く）
     catchphraseEm: 'いちばん速く',
@@ -91,8 +93,10 @@ export const stores = [
       address: { value: '静岡県駿東郡清水町久米田59-1 ヨーロピアンいづみ 101号室', verified: true },
       // 国土地理院 地名検索APIで住所から取得した参考座標（2026-12-26）。番地単位の概算。
       coords: { lat: 35.09853, lng: 138.91069, precision: 'approx' },
-      // 公式サイトのtel:リンクと Googleビジネスプロフィールが一致（2026-12-26）
-      tel: { value: '070-8514-8008', verified: true },
+      // 2026-12-29に 080-6762-7829 へ変更（山田さん指示）。
+      // 以前は 070-8514-8008。公式サイトに載っているのは080の番号だけで、
+      // 070の番号はサイトのどこにも無い。
+      tel: { value: '080-6762-7829', verified: true },
       hours: { value: '7:00 – 23:00', verified: true, note: '時間外もご相談に応じます。' },
       closed: { value: '年中無休', verified: true, note: '年末年始は営業時間が変わる場合があります。' },
       parking: { value: '店舗前に2台', verified: true, note: '' },
@@ -113,6 +117,8 @@ export const stores = [
     nameEn: 'TAMAGAWA',
     conceptEn: 'MOVEMENT & VARIETY',
     positioning: '多様性・運動の楽しさ',
+    // 店舗の主目的（山田さん指示 2026-12-29）
+    mainPurpose: 'ピラティス',
     catchphrase: '選べる運動が多いほど、\n続く理由も増えていく。',
     // 見出しのなかで際立たせる語（帯が付く）
     catchphraseEm: '続く理由',
@@ -180,7 +186,8 @@ export const stores = [
         message: '',
       },
       profileSource: 'https://xcountfit.com/trainer/staff3/',
-      note: '既存公式サイトでは玉川店・久米田店・伏見店の3店舗に在籍と記載。',
+      // 在籍店舗（山田さん指示 2026-12-29）。公式サイトの記載と実態が違っていた
+      note: '久米田店・伏見店・玉川店に在籍しています。',
     },
     access: {
       postalCode: { value: '411-0902', verified: true },
@@ -207,6 +214,8 @@ export const stores = [
     nameEn: 'FUSHIMI',
     conceptEn: 'FUNCTIONAL TRAINING & CONDITIONING',
     positioning: '身体を整える・鍛える',
+    // 店舗の主目的（山田さん指示 2026-12-29）
+    mainPurpose: '姿勢改善',
     catchphrase: '整えてから鍛える。\n順番を間違えないために。',
     // 見出しのなかで際立たせる語（帯が付く）
     catchphraseEm: '整えてから',
@@ -262,7 +271,8 @@ export const stores = [
         message: '',
       },
       profileSource: 'https://xcountfit.com/trainer/staff4/',
-      note: '既存公式サイトでは伏見店・久米田店の2店舗に在籍と記載。',
+      // 在籍店舗（山田さん指示 2026-12-29）。公式サイトの記載と実態が違っていた
+      note: '久米田店・伏見店・玉川店に在籍しています。',
     },
     access: {
       postalCode: { value: '411-0907', verified: true },
@@ -289,6 +299,8 @@ export const stores = [
     nameEn: 'NUMAZU',
     conceptEn: 'HOLISTIC HEALTH & LIFESTYLE',
     positioning: '運動・食事・心・生活習慣',
+    // 店舗の主目的（山田さん指示 2026-12-29）
+    mainPurpose: '初心者向け',
     catchphrase: 'ジムの中だけで\n終わらない健康を。',
     // 見出しのなかで際立たせる語（帯が付く）
     catchphraseEm: '終わらない',
@@ -368,7 +380,8 @@ export const stores = [
       // ジム会員の特典。割引ではなくトッピング（RYOさん確認 2026-12-27）
       memberPerk: { value: 'Xcount Fitness会員は、トッピング1品無料', verified: true },
       hours: { value: '10:00 – 18:00', verified: true },
-      tel: { value: '090-6875-0453', verified: true },
+      // 2026-12-29に 080-6762-7829 へ変更（山田さん指示）。以前は 090-6875-0453。
+      tel: { value: '080-6762-7829', verified: true },
       instagram: 'https://www.instagram.com/8cafe_numazu/',
       concept: '今日の自分に、ちょうどいい一杯を。',
       note: 'ジムは同じ建物の3階、8CAFEは1階です。ラストオーダーの時間は確認中です。',
@@ -395,7 +408,9 @@ export const stores = [
         philosophy: 'まず見るのは、その人がストレスとどう向き合っているかです。ストレスに強い人もいれば、弱い人もいる。どれくらいの負荷がその人にとっての幸せなのかは、人によって違います。\nその人にとっての幸せとは何かを細かく分けて考え、その人に合った習慣を追求していきます。結果だけを追い求めるのではなく、過程にこだわります。\nどう続けて、どんな未来を歩んでいくか。それを想像し、一緒に組み立てていく。運動も食事も仕事も、日常のあらゆる面からその人を支えることを、いちばんに置いています。',
         message: 'みなさん、それぞれの目的や悩み、不安を抱えて、ここに興味を持ってくださっているのだと思います。\nその悩みも、不安も、期待も、やってみたいことも、まずは一緒に言葉にするところから始めます。そのうえで、本当に自分に必要なものをひとつずつ一緒に探し、その人に合ったペースで進めていきます。\n思っていることは、遠慮なくさらけ出してください。ひとりではありません。生涯のパートナーとして、安心して頼っていただけたらと思っています。',
       },
-      note: '',
+      // 在籍店舗（山田さん指示 2026-12-29）。指示にあった「米山」は
+      // 沼津店のこと（住所が沼津市米山町11-10）
+      note: '玉川店・沼津店に在籍しています。',
     },
     access: {
       postalCode: { value: '410-0046', verified: true },
