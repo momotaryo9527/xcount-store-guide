@@ -117,8 +117,9 @@ export const stores = [
     nameEn: 'TAMAGAWA',
     conceptEn: 'MOVEMENT & VARIETY',
     positioning: '多様性・運動の楽しさ',
-    // 店舗の主目的（山田さん指示 2026-12-29）
-    mainPurpose: 'ピラティス',
+    // 店舗の主目的（山田さん指示 2026-12-29）。
+    // グループレッスンの提供はRYOさんに確認済み（2026-12-29）
+    mainPurpose: 'ピラティス・グループレッスン',
     catchphrase: '選べる運動が多いほど、\n続く理由も増えていく。',
     // 見出しのなかで際立たせる語（帯が付く）
     catchphraseEm: '続く理由',
